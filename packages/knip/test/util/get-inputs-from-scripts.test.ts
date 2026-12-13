@@ -584,6 +584,10 @@ test('getInputsFromScripts (yarn)', () => {
   t('yarn run program', [], pkgScripts);
   t('yarn program', [], pkgScripts);
   t('yarn node ./script.js', [toBinary('node'), js]);
+  t('yarn audit --groups dependencies', []);
+  t('yarn check --integrity', []);
+  t('yarn outdated', []);
+  t('yarn check ./script.js', [toBinary('node'), js], withCheck);
   t('yarn --mode skip-build', []);
   t('yarn --silent program', [toBinary('program')]);
   t('yarn -s run program', [toBinary('program', opt)]);
