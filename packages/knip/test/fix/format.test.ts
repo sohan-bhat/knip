@@ -60,6 +60,10 @@ export const dx = 1;
 
 export const dd = 1;
 `,
+    'default-interface.ts': `interface MyInterface {}
+
+export const di: MyInterface = {};
+`,
     'exports.js': `const identifier = 1;
 const identifier2 = 2;
 const identifier3 = 3;

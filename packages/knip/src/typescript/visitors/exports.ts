@@ -273,7 +273,11 @@ export function handleExportDefault(node: ExportDefaultDeclaration, s: WalkState
   if (s.skipExports || s.isInNamespace(node)) return;
 
   const decl = node.declaration;
-  const isNamedDeclaration = (decl.type === 'ClassDeclaration' || decl.type === 'FunctionDeclaration') && decl.id;
+  const isNamedDeclaration =
+    (decl.type === 'ClassDeclaration' ||
+      decl.type === 'FunctionDeclaration' ||
+      decl.type === 'TSInterfaceDeclaration') &&
+    decl.id;
   const start =
     decl.type === 'ClassDeclaration' ? Math.min(node.start, decl.decorators[0]?.start ?? node.start) : node.start;
   const fix: Fix = s.options.isFixExports

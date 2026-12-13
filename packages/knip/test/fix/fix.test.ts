@@ -36,6 +36,7 @@ test('Fix exports and dependencies', async () => {
   assert(issues.exports['ignored.ts'] === undefined);
   assert(issues.dependencies['package.json']['ignored'] === undefined);
   assert(issues.types['mod.ts']['U'] === undefined);
+  assert(issues.types['default-interface.ts']['default']);
 
   assert.equal(
     await readFile(join(cwd, 'mod.ts'), 'utf8'),
@@ -102,6 +103,14 @@ export const dx = 1;
 
 
 export const dd = 1;
+`
+  );
+
+  assert.equal(
+    await readFile(join(cwd, 'default-interface.ts'), 'utf8'),
+    `interface MyInterface {}
+
+export const di: MyInterface = {};
 `
   );
 
